@@ -50,7 +50,8 @@ ng serve
 Create a `.env` file in `rag-api/`:
 
 ## 📸 Screenshots
-<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/dd76b872-02f4-4ea0-94db-e89a549ca9f8" />
+<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/09981e60-6807-4bc0-9bf5-c7f7b97a37ae" />
+
 
 
 ## 🙋 Author
