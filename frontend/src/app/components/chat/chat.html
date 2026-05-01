@@ -1,0 +1,60 @@
+<div class="container">
+  <h1>📄 PDF Q&A</h1>
+
+  <!-- Upload Section -->
+  <div class="section">
+    <h2>Step 1: Upload PDF</h2>
+    <input type="file" accept=".pdf" (change)="onFileSelected($event)" />
+    <button (click)="uploadPdf()" [disabled]="!selectedFile || isUploading">
+      {{ isUploading ? 'Uploading...' : 'Upload' }}
+    </button>
+    @if (uploadStatus) {
+      <p>{{ uploadStatus }}</p>
+    }
+  </div>
+
+  <!-- Chat Section -->
+  @if (pdfReady) {
+    <div class="section">
+      <h2>Step 2: Ask a Question</h2>
+
+      <!-- Chat History -->
+      @if (chatHistory.length > 0) {
+        <div class="chat-history">
+          @for (msg of chatHistory; track msg.question) {
+            <div class="chat-message">
+              <p class="question">🙋 {{ msg.question }}</p>
+              <p class="answer">🤖 {{ msg.answer }}</p>
+              <button class="source-btn" (click)="toggleSources(msg)">
+                {{ msg.showSources ? 'Hide Sources ▲' : 'Show Sources ▼' }}
+              </button>
+              @if (msg.showSources) {
+                <div class="sources">
+                  @for (src of msg.sources; track src; let i = $index) {
+                    <div class="source-chunk">
+                      <strong>Source {{ i + 1 }}:</strong>
+                      <p>{{ src }}</p>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <!-- Input -->
+      <div class="input-row">
+        <input
+          type="text"
+          [(ngModel)]="question"
+          placeholder="Ask something about the PDF..."
+          (keyup.enter)="askQuestion()"
+        />
+        <button (click)="askQuestion()" [disabled]="!question || isAsking">
+          {{ isAsking ? 'Thinking...' : 'Ask' }}
+        </button>
+      </div>
+    </div>
+  }
+</div>
