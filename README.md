@@ -34,14 +34,14 @@ This app lets you upload any PDF and ask questions in plain English — instantl
 
 ### Backend
 ```bash
-cd rag-api
+cd pdf-qa-rag
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
 
 ### Frontend
 ```bash
-cd pdf-qa-frontend
+cd frontend
 npm install
 ng serve
 ```
